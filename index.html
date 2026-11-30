@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIZonix - Discover AI Tools</title>
+<meta name="description" content="Discover powerful free AI tools for productivity, creativity and business.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:white}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#111a30}
+.logo{font-size:26px;font-weight:bold;color:#70a5ff}
+nav a{color:white;text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:85px 20px 65px;background:linear-gradient(135deg,#172a55,#301b58)}
+.hero h1{font-size:clamp(35px,7vw,60px);margin:0 0 15px}
+.hero p{color:#d1d9ef;font-size:17px}
+.search{margin:25px auto;max-width:550px}
+.search input{width:100%;padding:17px;border:0;border-radius:12px;font-size:16px}
+.container{padding:45px 7%;max-width:1200px;margin:auto}
+.container h2{font-size:28px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#17213a;padding:25px;border:1px solid #293958;border-radius:16px}
+.card h3{margin:10px 0}
+.card p{color:#b9c5dc;line-height:1.5}
+.card a{display:inline-block;background:#527cff;color:white;padding:11px 17px;border-radius:8px;text-decoration:none}
+footer{text-align:center;padding:30px;color:#aab5cc;background:#111a30}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ AIZonix</div>
+<nav><a href="#">Home</a><a href="#tools">AI Tools</a><a href="#about">About</a></nav>
+</header>
+
+<section class="hero">
+<h1>Discover the Power of AI</h1>
+<p>Find amazing AI tools to work smarter, create faster and grow.</p>
+<div class="search">
+<input id="search" type="search" placeholder="Search AI tools..." oninput="searchTools()">
+</div>
+</section>
+
+<main class="container" id="tools">
+<h2>Explore AI Tools</h2>
+<div class="tools" id="toolList">
+<div class="card"><h3>🤖 ChatGPT</h3><p>AI assistant for writing, learning and ideas.</p><a href="https://chatgpt.com/" target="_blank">Visit Tool</a></div>
+<div class="card"><h3>🎨 Canva AI</h3><p>Create designs and graphics with AI.</p><a href="https://www.canva.com/" target="_blank">Visit Tool</a></div>
+<div class="card"><h3>🖼️ Microsoft Designer</h3><p>Create images and designs using AI.</p><a href="https://designer.microsoft.com/" target="_blank">Visit Tool</a></div>
+<div class="card"><h3>✍️ Grammarly</h3><p>Improve your writing and grammar.</p><a href="https://www.grammarly.com/" target="_blank">Visit Tool</a></div>
+<div class="card"><h3>🎬 CapCut</h3><p>Edit videos and create engaging content.</p><a href="https://www.capcut.com/" target="_blank">Visit Tool</a></div>
+<div class="card"><h3>🎵 Suno AI</h3><p>Create original music with AI.</p><a href="https://suno.com/" target="_blank">Visit Tool</a></div>
+</div>
+</main>
+
+<section class="container" id="about">
+<h2>About AIZonix</h2>
+<p>Your destination to discover useful AI tools for everyday life, creativity and business.</p>
+</section>
+
+<footer>© 2026 AIZonix. All rights reserved.</footer>
+
+<script>
+function searchTools(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
