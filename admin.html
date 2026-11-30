@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIZonix Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#17213a;padding:20px;font-size:23px;font-weight:bold;color:#70a5ff}
+main{max-width:900px;margin:30px auto;padding:20px}
+.panel{background:#17213a;border:1px solid #293958;padding:22px;border-radius:14px;margin-bottom:20px}
+input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #405070;border-radius:8px;background:#0b1020;color:white}
+button{border:0;background:#527cff;color:white;padding:12px 18px;border-radius:8px;cursor:pointer}
+.delete{background:#d94355}
+.item{padding:14px;border-bottom:1px solid #405070;display:flex;justify-content:space-between;gap:10px;align-items:center}
+small{color:#aab5cc}
+a{color:#70a5ff}
+</style>
+</head>
+<body>
+<header>⚡ AIZonix Admin Panel</header>
+<main>
+<div class="panel">
+<h2>Dashboard</h2>
+<p>Welcome to AIZonix administration.</p>
+<p>Total Tools: <strong id="total">0</strong></p>
+<small>Demo panel — changes are saved in this browser only.</small>
+</div>
+
+<div class="panel">
+<h2>Add New AI Tool</h2>
+<label>Tool Name</label>
+<input id="name" placeholder="Example: ChatGPT">
+<label>Tool Description</label>
+<input id="description" placeholder="Describe this AI tool">
+<label>Tool Website URL</label>
+<input id="url" placeholder="https://example.com">
+<button onclick="addTool()">+ Add Tool</button>
+</div>
+
+<div class="panel">
+<h2>Manage AI Tools</h2>
+<div id="list"></div>
+</div>
+
+<p><a href="index.html">← Visit Main Website</a></p>
+</main>
+
+<script>
+let tools=JSON.parse(localStorage.getItem("aizonix_tools")||"[]");
+
+function save(){
+localStorage.setItem("aizonix_tools",JSON.stringify(tools));
+show();
+}
+
+function addTool(){
+let name=document.getElementById("name").value.trim();
+let description=document.getElementById("description").value.trim();
+let url=document.getElementById("url").value.trim();
+
+if(!name||!description||!url){
+alert("Please fill all fields");
+return;
+}
+try{
+let parsed=new URL(url);
+if(!["http:","https:"].includes(parsed.protocol))throw Error();
+}catch(e){
+alert("Enter a valid HTTP or HTTPS website URL");
+return;
+}
+
+tools.push({name,description,url});
+save();
+document.getElementById("name").value="";
+document.getElementById("description").value="";
+document.getElementById("url").value="";
+alert("Tool added successfully!");
+}
+
+function removeTool(i){
+if(confirm("Delete this tool?")){
+tools.splice(i,1);
+save();
+}
+}
+
+function show(){
+document.getElementById("total").textContent=tools.length;
+document.getElementById("list").innerHTML="";
+tools.forEach((t,i)=>{
+let div=document.createElement("div");
+div.className="item";
+let info=document.createElement("span");
+info.textContent=t.name+" — "+t.description;
+let btn=document.createElement("button");
+btn.className="delete";
+btn.textContent="Delete";
+btn.onclick=()=>removeTool(i);
+div.append(info,btn);
+document.getElementById("list").append(div);
+});
+}
+show();
+</script>
+</body>
+</html>
